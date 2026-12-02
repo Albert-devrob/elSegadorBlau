@@ -4,8 +4,7 @@ draft = false
 title = '¿Somos realmente libres?'
 +++
 
-{{< html >}}
-<center>Escribo ahora tras los primeros sondeos del 29N de 2026, así como durante los días posteriores.
+Escribo ahora tras los primeros sondeos del 29N de 2026, así como durante los días posteriores.
 
 Desde mi balcón en un piso de la provincia de Barcelona, Cataluña, España.
 
@@ -21,8 +20,6 @@ No soy un libertador, ni un líder, pero tampoco soy un kamikaze, simplemente so
 
 Este blog es un rincón en el mar de datos que un día fue libre, donde trato de encontrar sentido a lo que sucede a mi alrededor, pero esto también pretender ser un rincón para todo el que tenga algo que decir. Soy un ser humano que quiere expresarse y que no va a retroceder ni un paso ante los neofascistas, ante lo autócratas ni ante los traidores capitalistas, pues estos últimos venden a sus congéneres a cambio de un poder que en realidad: es humo.
 
-
 Nada más por hoy, gracias y hasta la próxima.
 
-Atte., uno más desde el agujero (ABG).</center>
-{{< /html >}}
+Atte., uno más desde el agujero (ABG).
