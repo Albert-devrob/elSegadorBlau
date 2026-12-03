@@ -1,0 +1,35 @@
+{{- /*
+  Canal RSS en español. Sirve para el de la portada (solo los escritos) y
+  para el de cada sección (por ejemplo /posts/index.xml).
+*/ -}}
+{{- $titulo := site.Title -}}
+{{- if ne .Title site.Title }}{{ $titulo = printf "%s · %s" .Title site.Title }}{{ end -}}
+{{- $descripcion := printf "Últimas entradas de %s en %s" .Title site.Title -}}
+{{- if .IsHome }}{{ $descripcion = site.Params.description | compare.Default site.Title }}{{ end -}}
+{{- $paginas := .Pages -}}
+{{- if .IsHome }}{{ $paginas = collections.Where site.RegularPages "Section" "in" site.Params.mainSections }}{{ end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $titulo | transform.XMLEscape | safeHTML }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ $descripcion | transform.XMLEscape | safeHTML }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- if not .Date.IsZero }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=\"%s\" rel=\"self\" type=\"%s\" />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range first 50 $paginas }}
+    <item>
+      <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

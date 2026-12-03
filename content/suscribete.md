@@ -22,3 +22,9 @@ Deja tu correo y te aviso cuando publique un escrito nuevo. Solo recibirás avis
 {{< /html >}}
 
 Al suscribirte aceptas la [política de privacidad](/privacidad/).
+
+## ¿Usas un lector de noticias?
+
+Si prefieres un lector de noticias (como Feedly o Inoreader), copia esta dirección en él y recibirás los escritos nuevos sin dar tu correo:
+
+`https://elsegadorblau.org/posts/index.xml`
