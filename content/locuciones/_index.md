@@ -10,4 +10,4 @@ title = 'Locuciones'
   kind = 'page'
 +++
 
-Mis escritos, en voz alta.
+Nuestros escritos, en voz alta.

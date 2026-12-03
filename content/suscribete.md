@@ -5,7 +5,7 @@ draft = false
 comentarios = false
 +++
 
-Deja tu correo y te aviso cuando publique un escrito nuevo. Solo recibirás avisos de novedades, y puedes darte de baja desde cualquiera de los correos que recibas.
+Deja tu correo y te avisamos cuando publiquemos un escrito nuevo. Solo recibirás avisos de novedades, y puedes darte de baja desde cualquiera de los correos que recibas.
 
 {{< html >}}
 <!-- MailerLite Universal -->

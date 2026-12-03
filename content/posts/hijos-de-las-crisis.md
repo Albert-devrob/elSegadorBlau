@@ -21,4 +21,4 @@ Todos somos un constructo permeable.
 
 No os equivoquéis: quienes revientan manifestaciones, insultan y amenazan no son el problema. El problema son los que se nutren de ese odio, de ese miedo y de esa indulgencia hacia la violencia.
 
-Bienvenidos a mi espacio. Soy ABG.
+Bienvenidos a nuestro espacio.

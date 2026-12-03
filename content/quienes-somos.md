@@ -1,10 +1,14 @@
 +++
-title = 'Quién soy'
+title = 'Quiénes somos'
 draft = false
+aliases = ['/quien-soy/']
 # Sin caja de comentarios en esta página.
 comentarios = false
 +++
 
+Arte: crítica y locura es un proyecto de varias personas.
+
+{{< ficha nombre="ABG" >}}
 Os mando un saludo desde este espacio: por ello, me gustaría presentarme.
 
 Nací en Río Rubeo (así es como se conocía mi pueblo en tiempos romanos); obtuve mi graduado escolar en una escuela concertada, hice el bachillerato en un instituto público para luego ingresar en la UAB y hacer derecho. Mi primera pretensión era hacer criminología, pero por mi desencanto e irresponsabilidad respecto a los estudios no llegué a la nota de corte por seis décimas, así que me dispuse a convalidar el primer año de derecho para continuar con criminología.
@@ -19,4 +23,7 @@ Pero no es la única pasión que me vertebra, también amo la escritura y es el 
 
 Quedaos: este espacio también es vuestro.
 
-ABG
+{{< /ficha >}}
+
+{{< ficha nombre="Próximamente" >}}
+{{< /ficha >}}

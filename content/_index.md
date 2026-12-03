@@ -6,7 +6,7 @@ title = 'Arte: crítica y locura'
 #         Si la dejas vacía, la diapositiva se muestra con un fondo de color.
 # enlace: a dónde lleva al pulsar (opcional).
 [[portada]]
-  titulo = 'Bienvenidos a mi espacio'
+  titulo = 'Bienvenidos a nuestro espacio'
   texto = 'Escritos, vídeos y una comunidad por construir.'
   imagen = '/portada/portada.jpg'
   color = '#1d3557'

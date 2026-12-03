@@ -14,7 +14,7 @@ enableRobotsTXT = true
   youtube_canal = 'https://www.youtube.com/@consultorioNeutralHappiness'
 
   # Para buscadores y redes: descripción de la web, icono de pestaña e imagen al compartir.
-  description = 'Escritos, vídeos y comunidad sobre política, sociedad y la relación entre individuo y grupo. Un espacio de ABG.'
+  description = 'Escritos, vídeos y comunidad sobre política, sociedad y la relación entre individuo y grupo. Un espacio compartido.'
   favicon = '/favicon.ico'
   images = ['/portada/portada.jpg']
 
@@ -34,8 +34,8 @@ enableRobotsTXT = true
   weight = 25
 
 [[menu.main]]
-  name = 'Quién soy'
-  pageRef = '/quien-soy'
+  name = 'Quiénes somos'
+  pageRef = '/quienes-somos'
   weight = 30
 
 [[menu.main]]

@@ -1,0 +1,11 @@
+{{- /*
+  Ficha de una persona del proyecto, para la página «Quiénes somos».
+  Uso:  {{< ficha nombre="ABG" >}} texto en markdown {{< /ficha >}}
+  Una ficha sin texto sale solo con su nombre.
+*/ -}}
+<section class="ficha bt b--black-10 pt4 mt4">
+  <h2 class="f3 athelas mt0">{{ .Get "nombre" }}</h2>
+  {{- with trim .Inner "\r\n\t " }}
+  <div class="lh-copy">{{ $.Page.RenderString (dict "display" "block") . }}</div>
+  {{- end }}
+</section>
