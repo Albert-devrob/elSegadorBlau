@@ -1,8 +1,9 @@
 {{ define "main" }}
   {{- /*
-    Página de Escritos: dividida en Prosa y Poesía según la cabecera `genero`
-    de cada escrito ('prosa' o 'poesia'). Dentro de cada parte, del más
-    reciente al más antiguo. Un escrito sin `genero` cuenta como prosa.
+    Página de Escritos: dividida en Prosa, Prosa poética y Poesía según la
+    cabecera `genero` de cada escrito ('prosa', 'prosa-poetica' o 'poesia').
+    Dentro de cada parte, del más reciente al más antiguo. Un escrito sin
+    `genero` cuenta como prosa.
   */ -}}
   {{- $summary_template := "summary" -}}
   {{- if $.Param "ananke.pages.show_list_images" -}}
@@ -10,7 +11,8 @@
   {{- end -}}
   {{- $pages := .Pages.ByDate.Reverse -}}
   {{- $poesia := collections.Where $pages "Params.genero" "eq" "poesia" -}}
-  {{- $prosa := collections.Complement $poesia $pages -}}
+  {{- $poetica := collections.Where $pages "Params.genero" "eq" "prosa-poetica" -}}
+  {{- $prosa := collections.Complement $poesia $poetica $pages -}}
 
   <article class="pa3 pa4-ns nested-copy-line-height">
     <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
@@ -19,6 +21,7 @@
 
     <nav class="tc mt3" aria-label="Géneros">
       <a class="link dim black b mh3" href="#prosa">Prosa</a>
+      <a class="link dim black b mh3" href="#prosa-poetica">Prosa poética</a>
       <a class="link dim black b mh3" href="#poesia">Poesía</a>
     </nav>
 
@@ -34,6 +37,21 @@
         </div>
       {{ else }}
         <p class="tc mid-gray">Aún no hay prosa publicada.</p>
+      {{ end }}
+    </section>
+
+    <section id="prosa-poetica" class="mt5">
+      <h2 class="f2 athelas tc mb4">Prosa poética</h2>
+      {{ if $poetica }}
+        <div class="flex-ns flex-wrap justify-around">
+          {{ range $poetica }}
+            <div class="w-100 w-30-l mb4 relative bg-white">
+              {{ .Render $summary_template }}
+            </div>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="tc mid-gray">Aún no hay prosa poética publicada.</p>
       {{ end }}
     </section>
 

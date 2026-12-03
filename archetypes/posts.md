@@ -2,6 +2,6 @@
 date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
-# 'prosa' o 'poesia'
+# 'prosa', 'prosa-poetica' o 'poesia'
 genero = 'prosa'
 +++
