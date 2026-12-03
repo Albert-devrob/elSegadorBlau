@@ -8,7 +8,7 @@ comentarios = false
 
 ## Quién es el responsable
 
-El responsable de los datos que se recogen en esta web es ABG, autor de elSegadorBlau. Contacto: [reikahannae@gmail.com](mailto:reikahannae@gmail.com).
+El responsable de los datos que se recogen en esta web es ABG, autor de Arte crítico y locura. Contacto: [reikahannae@gmail.com](mailto:reikahannae@gmail.com).
 
 ## Suscripción por correo
 
