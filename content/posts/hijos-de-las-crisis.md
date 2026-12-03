@@ -51,4 +51,4 @@ Que les hacen ser como son, somos permeables, y nos construimos a nosotros mismo
 
 No os equivoquéis: quienes revientan las manifestaciones, insultan y amenazan no son el problema. El problema son los que se nutren de ese odio, de ese miedo y de esa indulgencia hacia la violencia.
 
-Colaboración EHH-ABG
+Colaboración E.H.H.-ABG
