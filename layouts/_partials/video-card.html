@@ -1,0 +1,25 @@
+{{- /*
+  Tarjeta de un vídeo: miniatura + título + fecha, con enlace a YouTube.
+  Recibe la página del vídeo. En su cabecera, `youtube` puede ser el enlace
+  completo (watch?v=…, youtu.be/…, shorts/…) o solo el identificador.
+*/ -}}
+{{- $id := "" -}}
+{{- $raw := printf "%v" (.Params.youtube | compare.Default "") -}}
+{{- if strings.FindRE `^[A-Za-z0-9_-]{11}$` $raw -}}
+  {{- $id = $raw -}}
+{{- else -}}
+  {{- with strings.FindRESubmatch `(?:v=|youtu\.be/|shorts/|embed/|live/)([A-Za-z0-9_-]{11})` $raw 1 -}}
+    {{- $id = index (index . 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- if $id -}}
+<li class="video">
+  <a class="video-enlace" href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="Miniatura del vídeo «{{ .Title }}»" width="480" height="270" loading="lazy">
+    <span class="video-titulo">{{ .Title }}</span>
+  </a>
+  <time class="video-fecha" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+</li>
+{{- else -}}
+  {{- fmt.Warnf "Vídeo sin enlace o identificador de YouTube válido: %s" .File.Path -}}
+{{- end -}}

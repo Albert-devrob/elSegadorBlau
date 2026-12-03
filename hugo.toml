@@ -2,3 +2,20 @@ baseURL = 'https://example.org/'
 locale = 'es'
 title = 'elSegadorBlau'
 theme = 'ananke'
+
+[params]
+  # La portada muestra los escritos (y no los vídeos).
+  mainSections = ['posts']
+  # Dirección de tu canal de YouTube, por ejemplo https://www.youtube.com/@tucanal
+  # Si la dejas vacía, la página de vídeos no muestra el enlace.
+  youtube_canal = 'https://www.youtube.com/@consultorioNeutralHappiness'
+
+[[menu.main]]
+  name = 'Escritos'
+  pageRef = '/posts'
+  weight = 10
+
+[[menu.main]]
+  name = 'Vídeos'
+  pageRef = '/videos'
+  weight = 20
