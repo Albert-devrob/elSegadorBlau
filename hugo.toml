@@ -19,3 +19,8 @@ theme = 'ananke'
   name = 'Vídeos'
   pageRef = '/videos'
   weight = 20
+
+[[menu.main]]
+  name = 'Quién soy'
+  pageRef = '/quien-soy'
+  weight = 30

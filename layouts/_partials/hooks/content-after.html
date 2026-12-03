@@ -1,3 +1,4 @@
+{{ if ne .Params.comentarios false }}
 <div class="mt5">
   <script src="https://giscus.app/client.js"
     data-repo="Albert-devrob/elSegadorBlau"
@@ -15,6 +16,7 @@
     async>
   </script>
 </div>
+{{ end }}
 <style>
   .nested-copy-line-height p {
     text-align: justify;
