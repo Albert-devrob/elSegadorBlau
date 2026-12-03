@@ -6,6 +6,8 @@ title = '¿Somos realmente libres?'
 
 Escribo ahora tras los primeros sondeos del 29N de 2026, así como durante los días posteriores.
 
+<!--more-->
+
 Desde mi balcón en un piso de la provincia de Barcelona, Cataluña, España.
 
 No escondo mi repulsión por todo lo que representan Santiago Abascal y Alberto Núñez Feijó. Pero el PSOE nunca fue la fuente de mi devoción tampoco y creo que Frente Amplio no se ha presentado a las elecciones para cambiar las cosas, sino, para lavarle la cara a las confluencias a la izquierda de Pedro Sánchez y los suyos. En cuanto a Esquerre Republicana de Catalunya: he de decir que a día de hoy ya no deseo la independencia de mi tierra, soy ante todo catalán, pero también español; no por ello quiero dejar de mencionar que ERC encarna ciertos valores que creo indispensablemente vitales.
