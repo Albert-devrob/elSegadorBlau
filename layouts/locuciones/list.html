@@ -1,0 +1,44 @@
+{{ define "main" }}
+  {{- /*
+    Página de Locuciones: cada locución es un audio con su título y fecha, del
+    más reciente al más antiguo. En su cabecera:
+      audio = '/audio/nombre.mp3'  (archivo en static/audio) o un enlace https://…
+      texto = '/posts/mi-escrito/' (opcional: enlace al escrito que se locuta)
+    El cuerpo del archivo, si lo hay, sale como descripción.
+  */ -}}
+  <style>
+    .locuciones-lista { list-style: none; margin: 2rem 0 0; padding: 0; }
+    .locucion { margin: 0 0 2.5rem; }
+    .locucion-titulo { font-weight: 600; line-height: 1.3; }
+    .locucion-fecha { display: block; margin-top: .25rem; font-size: .875rem; color: #777; }
+    .locucion audio { display: block; width: 100%; margin-top: .75rem; }
+    .locucion-desc { margin-top: .5rem; }
+  </style>
+
+  <article class="pa3 pa4-ns mw8 center">
+    {{ with .Content }}<div class="lh-copy mid-gray mb3">{{ . }}</div>{{ end }}
+
+    {{ $locuciones := .Pages.ByDate.Reverse }}
+    {{ if $locuciones }}
+      <ul class="locuciones-lista">
+        {{ range $locuciones }}
+          {{ $src := .Params.audio }}
+          {{ if $src }}
+            {{ if not (strings.HasPrefix $src "http") }}{{ $src = $src | relURL }}{{ end }}
+            <li class="locucion">
+              <span class="locucion-titulo f4 athelas">{{ .Title }}</span>
+              <time class="locucion-fecha" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+              <audio controls preload="none" src="{{ $src }}">Tu navegador no puede reproducir audio.</audio>
+              {{ with .Content }}<div class="locucion-desc lh-copy mid-gray">{{ . }}</div>{{ end }}
+              {{ with .Params.texto }}<p class="mt2 mb0"><a class="link dim black b" href="{{ . | relURL }}">Leer el texto →</a></p>{{ end }}
+            </li>
+          {{ else }}
+            {{ warnf "Locución sin audio: %s" .File.Path }}
+          {{ end }}
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="mid-gray mt4">Aún no hay locuciones.</p>
+    {{ end }}
+  </article>
+{{ end }}
