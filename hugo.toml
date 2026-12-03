@@ -32,3 +32,8 @@ enableRobotsTXT = true
   name = 'Quién soy'
   pageRef = '/quien-soy'
   weight = 30
+
+[[menu.main]]
+  name = 'Contacto'
+  pageRef = '/contacto'
+  weight = 40
