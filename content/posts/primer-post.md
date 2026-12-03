@@ -18,7 +18,7 @@ Los infames dirigentes de Vox, la plana mayor del PP y toda la internacional de 
 
 No soy un libertador, ni un líder, pero tampoco soy un kamikaze, simplemente soy un ciudadano escribiendo al amparo de la noche, donde puedo relajarme y meditar.
 
-Este blog es un rincón en el mar de datos que un día fue libre, donde trato de encontrar sentido a lo que sucede a mi alrededor, pero esto también pretender ser un rincón para todo el que tenga algo que decir. Soy un ser humano que quiere expresarse y que no va a retroceder ni un paso ante los neofascistas, ante lo autócratas ni ante los traidores capitalistas, pues estos últimos venden a sus congéneres a cambio de un poder que en realidad: es humo.
+Este blog es un rincón en el mar de datos que un día fue libre, donde trato de encontrar sentido a lo que sucede a mi alrededor, pero esto también pretende ser un rincón para todo el que tenga algo que decir. Soy un ser humano que quiere expresarse y que no va a retroceder ni un paso ante los neofascistas, ante lo autócratas ni ante los traidores capitalistas, pues estos últimos venden a sus congéneres a cambio de un poder que en realidad: es humo.
 
 Nada más por hoy, gracias y hasta la próxima.
 
