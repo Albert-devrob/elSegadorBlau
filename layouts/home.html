@@ -1,0 +1,107 @@
+{{ define "main" }}
+  {{- /*
+    Portada: una rueda (carrusel) de imágenes definida en content/_index.md,
+    en la lista `portada`. Sin JavaScript sigue siendo desplazable; con
+    JavaScript añade flechas, puntos y avance automático.
+  */ -}}
+  {{ $slides := .Params.portada | compare.Default (collections.Slice) }}
+
+  <style>
+    .rueda { position: relative; max-width: 64rem; margin: 1.5rem auto 0; padding: 0 1rem; }
+    .rueda-pistas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: .75rem; scrollbar-width: none; }
+    .rueda-pistas::-webkit-scrollbar { display: none; }
+    .rueda-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: 16 / 9; min-height: 14rem; display: flex; align-items: flex-end; color: #fff; text-decoration: none; background-size: cover; background-position: center; overflow: hidden; }
+    .rueda-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 60%); }
+    .rueda-texto { position: relative; padding: 1.25rem 1.5rem 2.5rem; max-width: 40rem; }
+    .rueda-texto h2 { margin: 0 0 .25rem; font-size: clamp(1.4rem, 4vw, 2.25rem); line-height: 1.15; }
+    .rueda-texto p { margin: 0; font-size: clamp(1rem, 2.5vw, 1.25rem); opacity: .95; }
+    a.rueda-slide:hover .rueda-texto h2, a.rueda-slide:focus .rueda-texto h2 { text-decoration: underline; }
+    .rueda-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(255,255,255,.85); color: #111; font-size: 1.5rem; line-height: 1; cursor: pointer; display: none; }
+    .rueda-btn:hover, .rueda-btn:focus { background: #fff; }
+    .rueda-prev { left: 1.5rem; } .rueda-next { right: 1.5rem; }
+    .rueda-puntos { position: absolute; left: 0; right: 0; bottom: .75rem; display: none; justify-content: center; gap: .5rem; }
+    .rueda-punto { width: .75rem; height: .75rem; padding: 0; border: 2px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+    .rueda-punto[aria-current="true"] { background: #fff; }
+    .rueda.js .rueda-btn { display: block; } .rueda.js .rueda-puntos { display: flex; }
+    .portada-accesos { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; max-width: 64rem; margin: 1.5rem auto 2rem; padding: 0 1rem; }
+    .portada-accesos a { flex: 1 1 12rem; text-align: center; padding: 1rem; border: 2px solid currentColor; border-radius: .5rem; font-weight: 700; text-decoration: none; color: inherit; }
+    .portada-accesos a:hover, .portada-accesos a:focus { background: #111; color: #fff; border-color: #111; }
+    @media (max-width: 40rem) { .rueda-btn { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; top: 35%; } .rueda-prev { left: 1.25rem; } .rueda-next { right: 1.25rem; } .rueda-texto { padding: 1rem 1.25rem 2.25rem; } }
+    @media (prefers-reduced-motion: reduce) { .rueda-pistas { scroll-behavior: auto; } }
+  </style>
+
+  {{ if $slides }}
+  <section class="rueda" aria-roledescription="carrusel" aria-label="Imágenes de portada">
+    <div class="rueda-pistas" tabindex="0">
+      {{ range $i, $s := $slides }}
+        {{- $img := $s.imagen | compare.Default "" -}}
+        {{- $style := printf "background-color:%s;" ($s.color | compare.Default "#333") -}}
+        {{- if $img }}{{ $style = printf "%sbackground-image:url('%s');" $style ($img | relURL) }}{{ end -}}
+        {{- $etiqueta := printf "diapositiva %d de %d" (add $i 1) (len $slides) -}}
+        {{ if $s.enlace }}
+        <a class="rueda-slide" style="{{ $style | safeCSS }}" role="group" aria-roledescription="diapositiva" aria-label="{{ $etiqueta }}" href="{{ $s.enlace | relURL }}">
+          <div class="rueda-texto">
+            {{ with $s.titulo }}<h2>{{ . }}</h2>{{ end }}
+            {{ with $s.texto }}<p>{{ . }}</p>{{ end }}
+          </div>
+        </a>
+        {{ else }}
+        <div class="rueda-slide" style="{{ $style | safeCSS }}" role="group" aria-roledescription="diapositiva" aria-label="{{ $etiqueta }}">
+          <div class="rueda-texto">
+            {{ with $s.titulo }}<h2>{{ . }}</h2>{{ end }}
+            {{ with $s.texto }}<p>{{ . }}</p>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      {{ end }}
+    </div>
+    <button class="rueda-btn rueda-prev" type="button" aria-label="Diapositiva anterior">‹</button>
+    <button class="rueda-btn rueda-next" type="button" aria-label="Diapositiva siguiente">›</button>
+    <div class="rueda-puntos"></div>
+  </section>
+
+  <script>
+    (function () {
+      var r = document.querySelector('.rueda'); if (!r) return;
+      var pista = r.querySelector('.rueda-pistas');
+      var slides = pista.children, n = slides.length;
+      var puntos = r.querySelector('.rueda-puntos'), actual = 0, timer = null;
+      r.classList.add('js');
+      function ir(i) { actual = (i + n) % n; pista.scrollTo({ left: slides[actual].offsetLeft - pista.offsetLeft, behavior: 'smooth' }); marcar(); }
+      function marcar() { [].forEach.call(puntos.children, function (p, k) { p.setAttribute('aria-current', k === actual ? 'true' : 'false'); }); }
+      for (var k = 0; k < n; k++) {
+        (function (k) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'rueda-punto';
+          b.setAttribute('aria-label', 'Ir a la diapositiva ' + (k + 1)); b.onclick = function () { ir(k); parar(); };
+          puntos.appendChild(b);
+        })(k);
+      }
+      marcar();
+      r.querySelector('.rueda-prev').onclick = function () { ir(actual - 1); parar(); };
+      r.querySelector('.rueda-next').onclick = function () { ir(actual + 1); parar(); };
+      var raf; pista.addEventListener('scroll', function () {
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(function () {
+          var w = pista.clientWidth; actual = Math.round(pista.scrollLeft / w); marcar();
+        });
+      });
+      function parar() { clearInterval(timer); timer = null; }
+      function arrancar() {
+        if (n < 2 || timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(function () { ir(actual + 1); }, 6000);
+      }
+      r.addEventListener('mouseenter', parar); r.addEventListener('focusin', parar);
+      r.addEventListener('mouseleave', arrancar);
+      arrancar();
+    })();
+  </script>
+  {{ end }}
+
+  <nav class="portada-accesos" aria-label="Secciones">
+    <a href="{{ "/posts/" | relURL }}">Leer los escritos</a>
+    <a href="{{ "/videos/" | relURL }}">Ver los vídeos</a>
+  </nav>
+
+  {{ with .Content }}
+    <article class="cf ph3 ph5-l pv3 f4 center measure-wide lh-copy nested-links mid-gray">{{ . }}</article>
+  {{ end }}
+{{ end }}
