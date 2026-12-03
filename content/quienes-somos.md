@@ -26,4 +26,5 @@ Quedaos: este espacio también es vuestro.
 {{< /ficha >}}
 
 {{< ficha nombre="Próximamente" >}}
+(en construcción)
 {{< /ficha >}}
