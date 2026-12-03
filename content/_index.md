@@ -1,5 +1,5 @@
 +++
-title = 'Arte crítico y locura'
+title = 'Arte: crítica y locura'
 
 # Diapositivas de la rueda de la portada, en este orden.
 # imagen: ruta de un archivo dentro de la carpeta static (p. ej. '/portada/foto1.jpg').

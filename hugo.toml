@@ -1,6 +1,6 @@
 baseURL = 'https://elsegadorblau.org/'
 locale = 'es'
-title = 'Arte crítico y locura'
+title = 'Arte: crítica y locura'
 theme = 'ananke'
 
 # Genera robots.txt (con la dirección del sitemap).
