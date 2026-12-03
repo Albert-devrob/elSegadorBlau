@@ -1,7 +1,7 @@
 +++
 date = '2026-12-01T16:35:54+01:00'
 draft = false
-title = '¿Vivo en una democracia plena?'
+title = '¿Vivimos en una democracia plena?'
 genero = 'prosa'
 +++
 
