@@ -14,7 +14,7 @@ Pero, ante todo, recordemos que en cada ser humano hay una amiga o un amigo capa
 
 Los plutócratas de este planeta no sienten como nosotros sentimos. Corrompidos por el poder y el dinero, quieren perpetuar su modus vivendi. Pero el pueblo unido es más poderoso de lo que ni siquiera ellos imaginan.
 
-La próxima vez que veáis a alguien que piensa diferente, no veáis en él a un enemigo, sino a una víctima de las manipulaciones y mentiras de los poderosos. La mayoría de la gente solo quiere ser feliz, tener un techo y comida nutritiva, estar con los suyos, cumplir sus propósitos y evitar los conflictos. Quienes hoy hacen la guerra sucia del autoritarismo han tenido una educación, unas experiencias y una serie de oportunidades y desventajas.
+La próxima vez que veáis a alguien que piensa diferente, no veáis en él a un enemigo, sino a una víctima de las manipulaciones y mentiras de los poderosos. La mayoría de la gente solo quiere ser feliz, tener un techo y comida nutritiva, estar con los suyos, cumplir sus propósitos y evitar los conflictos. Quienes hoy hacen la guerra sucia del autoritarismo también han tenido una educación, unas experiencias y una serie de oportunidades y desventajas que los han hecho ser como son.
 
 Todos somos un constructo permeable.
 
