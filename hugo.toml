@@ -3,12 +3,20 @@ locale = 'es'
 title = 'elSegadorBlau'
 theme = 'ananke'
 
+# Genera robots.txt (con la dirección del sitemap).
+enableRobotsTXT = true
+
 [params]
   # La portada muestra los escritos (y no los vídeos).
   mainSections = ['posts']
   # Dirección de tu canal de YouTube, por ejemplo https://www.youtube.com/@tucanal
   # Si la dejas vacía, la página de vídeos no muestra el enlace.
   youtube_canal = 'https://www.youtube.com/@consultorioNeutralHappiness'
+
+  # Para buscadores y redes: descripción de la web, icono de pestaña e imagen al compartir.
+  description = 'Escritos, vídeos y comunidad sobre política, sociedad y la relación entre individuo y grupo. Un espacio de ABG.'
+  favicon = '/favicon.ico'
+  images = ['/portada/portada.jpg']
 
 [[menu.main]]
   name = 'Escritos'
