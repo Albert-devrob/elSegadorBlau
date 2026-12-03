@@ -1,7 +1,7 @@
 +++
 date = '2026-12-01T16:35:54+01:00'
 draft = false
-title = '¿Somos realmente libres?'
+title = '¿Qué es para vosotros la libertad?'
 genero = 'prosa'
 +++
 
