@@ -2,17 +2,28 @@
   {{- /*
     Página de Escritos: dividida en Prosa, Prosa poética y Poesía según la
     cabecera `genero` de cada escrito ('prosa', 'prosa-poetica' o 'poesia').
-    Dentro de cada parte, del más reciente al más antiguo. Un escrito sin
-    `genero` cuenta como prosa.
+    Un escrito sin `genero` cuenta como prosa.
+
+    Dentro de Prosa, un escrito puede ir en una subsección con la cabecera
+    `subgenero` (p. ej. 'Cuentos y relatos') y, dentro de ella, en una serie con
+    la cabecera `serie` (p. ej. 'Impacto digital').
+
+    Orden: del más reciente al más antiguo; en las series, del más antiguo al
+    más reciente (para leer los capítulos en orden).
   */ -}}
-  {{- $summary_template := "summary" -}}
+  {{- $t := "summary" -}}
   {{- if $.Param "ananke.pages.show_list_images" -}}
-    {{- $summary_template = "summary-with-image" -}}
+    {{- $t = "summary-with-image" -}}
   {{- end -}}
   {{- $pages := .Pages.ByDate.Reverse -}}
   {{- $poesia := collections.Where $pages "Params.genero" "eq" "poesia" -}}
   {{- $poetica := collections.Where $pages "Params.genero" "eq" "prosa-poetica" -}}
   {{- $prosa := collections.Complement $poesia $poetica $pages -}}
+  {{- $prosaSuelta := collections.Where $prosa "Params.subgenero" "eq" nil -}}
+  {{- $cuentos := collections.Where $prosa "Params.subgenero" "eq" "Cuentos y relatos" -}}
+  {{- $cuentosSinSerie := collections.Where $cuentos "Params.serie" "eq" nil -}}
+  {{- $cuentosConSerie := collections.Where $cuentos "Params.serie" "ne" nil -}}
+  {{- $series := $cuentosConSerie.ByDate.GroupByParam "serie" -}}
 
   <article class="pa3 pa4-ns nested-copy-line-height">
     <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
@@ -28,13 +39,30 @@
     <section id="prosa" class="mt5">
       <h2 class="f2 athelas tc mb4">Prosa</h2>
       {{ if $prosa }}
-        <div class="flex-ns flex-wrap justify-around">
-          {{ range $prosa }}
-            <div class="w-100 w-30-l mb4 relative bg-white">
-              {{ .Render $summary_template }}
-            </div>
-          {{ end }}
-        </div>
+        {{ if $prosaSuelta }}
+          <div class="flex-ns flex-wrap justify-around">
+            {{ range $prosaSuelta }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
+          </div>
+        {{ end }}
+
+        {{ if $cuentos }}
+          <section id="cuentos-y-relatos" class="mt4">
+            <h3 class="f3 athelas tc mb4">Cuentos y relatos</h3>
+            {{ if $cuentosSinSerie }}
+              <div class="flex-ns flex-wrap justify-around">
+                {{ range $cuentosSinSerie }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
+              </div>
+            {{ end }}
+            {{ range $series }}
+              <section class="mt4">
+                <h4 class="f4 athelas tc mb3">{{ .Key }}</h4>
+                <div class="flex-ns flex-wrap justify-around">
+                  {{ range .Pages }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
+                </div>
+              </section>
+            {{ end }}
+          </section>
+        {{ end }}
       {{ else }}
         <p class="tc mid-gray">(en construcción)</p>
       {{ end }}
@@ -44,11 +72,7 @@
       <h2 class="f2 athelas tc mb4">Prosa poética</h2>
       {{ if $poetica }}
         <div class="flex-ns flex-wrap justify-around">
-          {{ range $poetica }}
-            <div class="w-100 w-30-l mb4 relative bg-white">
-              {{ .Render $summary_template }}
-            </div>
-          {{ end }}
+          {{ range $poetica }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
         </div>
       {{ else }}
         <p class="tc mid-gray">(en construcción)</p>
@@ -59,11 +83,7 @@
       <h2 class="f2 athelas tc mb4">Poesía</h2>
       {{ if $poesia }}
         <div class="flex-ns flex-wrap justify-around">
-          {{ range $poesia }}
-            <div class="w-100 w-30-l mb4 relative bg-white">
-              {{ .Render $summary_template }}
-            </div>
-          {{ end }}
+          {{ range $poesia }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
         </div>
       {{ else }}
         <p class="tc mid-gray">(en construcción)</p>
