@@ -8,7 +8,7 @@ comentarios = false
 
 ## Quién es el responsable
 
-El responsable de los datos que se recogen en esta web es el proyecto Arte: crítica y locura. Contacto: [reikahannae@gmail.com](mailto:reikahannae@gmail.com).
+El responsable de los datos que se recogen en esta web es ABG, autor de elSegadorBlau. Contacto: [reikahannae@gmail.com](mailto:reikahannae@gmail.com).
 
 ## Suscripción por correo
 
@@ -24,7 +24,6 @@ Puedes darte de baja en cualquier momento con el enlace que aparece al final de 
 
 - **Alojamiento:** la web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas, como la dirección IP.
 - **Comentarios:** se hacen con Giscus, que usa GitHub Discussions. Para comentar necesitas una cuenta de GitHub, y tus comentarios se publican con tu nombre de usuario.
-- **Vídeos:** las miniaturas de la sección de vídeos se cargan desde YouTube, y al pulsar una sales de esta web hacia YouTube, que tiene su propia política de privacidad.
 
 ## Tus derechos
 

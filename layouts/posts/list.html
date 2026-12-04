@@ -1,93 +1,56 @@
 {{ define "main" }}
   {{- /*
-    Página de Escritos: dividida en Prosa, Prosa poética y Poesía según la
-    cabecera `genero` de cada escrito ('prosa', 'prosa-poetica' o 'poesia').
-    Un escrito sin `genero` cuenta como prosa.
+    Página de Escritos. Las secciones que se muestran, y su orden, están en
+    content/posts/_index.md (`secciones`). Cada escrito indica la suya en su
+    cabecera con `seccion`. Una sección sin escritos muestra «(en construcción)».
 
-    Dentro de Prosa, un escrito puede ir en una subsección con la cabecera
-    `subgenero` (p. ej. 'Cuentos y relatos') y, dentro de ella, en una serie con
-    la cabecera `serie` (p. ej. 'Impacto digital').
-
-    Orden: del más reciente al más antiguo; en las series, del más antiguo al
-    más reciente (para leer los capítulos en orden).
+    Dentro de una sección, un escrito puede ir en una serie (`serie`): sale con
+    el nombre de la serie como subtítulo y sus capítulos del más antiguo al más
+    reciente. El resto, del más reciente al más antiguo.
   */ -}}
   {{- $t := "summary" -}}
   {{- if $.Param "ananke.pages.show_list_images" -}}
     {{- $t = "summary-with-image" -}}
   {{- end -}}
   {{- $pages := .Pages.ByDate.Reverse -}}
-  {{- $poesia := collections.Where $pages "Params.genero" "eq" "poesia" -}}
-  {{- $poetica := collections.Where $pages "Params.genero" "eq" "prosa-poetica" -}}
-  {{- $prosa := collections.Complement $poesia $poetica $pages -}}
-  {{- $prosaSuelta := collections.Where $prosa "Params.subgenero" "eq" nil -}}
-  {{- $cuentos := collections.Where $prosa "Params.subgenero" "eq" "Cuentos y relatos" -}}
-  {{- $cuentosSinSerie := collections.Where $cuentos "Params.serie" "eq" nil -}}
-  {{- $cuentosConSerie := collections.Where $cuentos "Params.serie" "ne" nil -}}
-  {{- $series := $cuentosConSerie.ByDate.GroupByParam "serie" -}}
+  {{- $secciones := .Params.secciones | compare.Default (collections.Slice) -}}
 
   <article class="pa3 pa4-ns nested-copy-line-height">
     <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
       {{- .Content -}}
     </section>
 
-    <nav class="tc mt3" aria-label="Géneros">
-      <a class="link dim black b mh3" href="#prosa">Prosa</a>
-      <a class="link dim black b mh3" href="#prosa-poetica">Prosa poética</a>
-      <a class="link dim black b mh3" href="#poesia">Poesía</a>
+    <nav class="tc mt3" aria-label="Secciones">
+      {{ range $secciones }}<a class="link dim black b mh3" href="#{{ . | urlize }}">{{ . }}</a>{{ end }}
     </nav>
 
-    <section id="prosa" class="mt5">
-      <h2 class="f2 athelas tc mb4">Prosa</h2>
-      {{ if $prosa }}
-        {{ if $prosaSuelta }}
-          <div class="flex-ns flex-wrap justify-around">
-            {{ range $prosaSuelta }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
-          </div>
-        {{ end }}
-
-        {{ if $cuentos }}
-          <section id="cuentos-y-relatos" class="mt4">
-            <h3 class="f3 athelas tc mb4">Cuentos y relatos</h3>
-            {{ if $cuentosSinSerie }}
-              <div class="flex-ns flex-wrap justify-around">
-                {{ range $cuentosSinSerie }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
-              </div>
-            {{ end }}
-            {{ range $series }}
+    {{ range $secciones }}
+      {{- $nombre := . -}}
+      {{- $suyos := collections.Where $pages "Params.seccion" "eq" $nombre -}}
+      <section id="{{ $nombre | urlize }}" class="mt5">
+        <h2 class="f2 athelas tc mb4">{{ $nombre }}</h2>
+        {{ if $suyos }}
+          {{- $sueltos := collections.Where $suyos "Params.serie" "eq" nil -}}
+          {{- $conSerie := collections.Where $suyos "Params.serie" "ne" nil -}}
+          {{ if $sueltos }}
+            <div class="flex-ns flex-wrap justify-around">
+              {{ range $sueltos }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
+            </div>
+          {{ end }}
+          {{ if $conSerie }}
+            {{ range $conSerie.ByDate.GroupByParam "serie" }}
               <section class="mt4">
-                <h4 class="f4 athelas tc mb3">{{ .Key }}</h4>
+                <h3 class="f3 athelas tc mb3">{{ .Key }}</h3>
                 <div class="flex-ns flex-wrap justify-around">
                   {{ range .Pages }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
                 </div>
               </section>
             {{ end }}
-          </section>
+          {{ end }}
+        {{ else }}
+          <p class="tc mid-gray">(en construcción)</p>
         {{ end }}
-      {{ else }}
-        <p class="tc mid-gray">(en construcción)</p>
-      {{ end }}
-    </section>
-
-    <section id="prosa-poetica" class="mt5">
-      <h2 class="f2 athelas tc mb4">Prosa poética</h2>
-      {{ if $poetica }}
-        <div class="flex-ns flex-wrap justify-around">
-          {{ range $poetica }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
-        </div>
-      {{ else }}
-        <p class="tc mid-gray">(en construcción)</p>
-      {{ end }}
-    </section>
-
-    <section id="poesia" class="mt5">
-      <h2 class="f2 athelas tc mb4">Poesía</h2>
-      {{ if $poesia }}
-        <div class="flex-ns flex-wrap justify-around">
-          {{ range $poesia }}{{ partials.Include "tarjeta-escrito.html" (dict "p" . "t" $t) }}{{ end }}
-        </div>
-      {{ else }}
-        <p class="tc mid-gray">(en construcción)</p>
-      {{ end }}
-    </section>
+      </section>
+    {{ end }}
   </article>
 {{ end }}

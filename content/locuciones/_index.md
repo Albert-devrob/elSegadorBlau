@@ -1,5 +1,7 @@
 +++
 title = 'Locuciones'
+# Oculta de momento; para mostrarla, cambia a draft = false.
+draft = true
 
 # Las locuciones no tienen página propia: se escuchan directamente en la lista.
 [cascade.build]
@@ -10,4 +12,4 @@ title = 'Locuciones'
   kind = 'page'
 +++
 
-Nuestros escritos, en voz alta.
+Mis escritos, en voz alta.

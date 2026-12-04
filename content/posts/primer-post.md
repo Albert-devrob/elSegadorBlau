@@ -2,7 +2,7 @@
 date = '2026-12-01T16:35:54+01:00'
 draft = false
 title = '¿Vivimos en una democracia plena?'
-genero = 'prosa'
+seccion = 'Política'
 +++
 
 Escribo ahora tras los primeros sondeos del 29N de 2026, así como durante los días posteriores.

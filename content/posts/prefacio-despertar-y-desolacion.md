@@ -1,9 +1,8 @@
 +++
 date = '2026-12-04T07:00:00+01:00'
-draft = false
+draft = true
 title = 'Prefacio, despertar y desolación'
-genero = 'prosa'
-subgenero = 'Cuentos y relatos'
+seccion = 'Cuentos y relatos'
 serie = 'Impacto digital'
 +++
 

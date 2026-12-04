@@ -1,6 +1,6 @@
 baseURL = 'https://elsegadorblau.org/'
 locale = 'es'
-title = 'Arte: crítica y locura'
+title = 'elSegadorBlau'
 theme = 'ananke'
 
 # Genera robots.txt (con la dirección del sitemap).
@@ -14,7 +14,7 @@ enableRobotsTXT = true
   youtube_canal = 'https://www.youtube.com/@consultorioNeutralHappiness'
 
   # Para buscadores y redes: descripción de la web, icono de pestaña e imagen al compartir.
-  description = 'Escritos, vídeos y comunidad sobre política, sociedad y la relación entre individuo y grupo. Un espacio compartido.'
+  description = 'Escritos y comunidad sobre política, sociedad y la relación entre individuo y grupo. Un espacio de ABG.'
   favicon = '/favicon.ico'
   images = ['/portada/portada.jpg']
 
@@ -23,19 +23,21 @@ enableRobotsTXT = true
   pageRef = '/posts'
   weight = 10
 
-[[menu.main]]
-  name = 'Vídeos'
-  pageRef = '/videos'
-  weight = 20
+# Ocultas de momento (para mostrarlas otra vez, quita el # de cada línea y
+# cambia a draft = false su archivo content/<sección>/_index.md):
+# [[menu.main]]
+#   name = 'Vídeos'
+#   pageRef = '/videos'
+#   weight = 20
+#
+# [[menu.main]]
+#   name = 'Locuciones'
+#   pageRef = '/locuciones'
+#   weight = 25
 
 [[menu.main]]
-  name = 'Locuciones'
-  pageRef = '/locuciones'
-  weight = 25
-
-[[menu.main]]
-  name = 'Quiénes somos'
-  pageRef = '/quienes-somos'
+  name = 'Quién soy'
+  pageRef = '/quien-soy'
   weight = 30
 
 [[menu.main]]

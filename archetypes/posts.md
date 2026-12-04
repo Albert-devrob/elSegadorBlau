@@ -2,9 +2,8 @@
 date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
-# 'prosa', 'prosa-poetica' o 'poesia'
-genero = 'prosa'
-# Opcionales, solo dentro de Prosa: subsección (p. ej. 'Cuentos y relatos') y serie (p. ej. 'Impacto digital')
-# subgenero = 'Cuentos y relatos'
-# serie = 'Impacto digital'
+# Sección donde aparece: 'Política', 'Sociedad' o 'Pensamiento existencial'
+seccion = 'Política'
+# Opcional: serie dentro de la sección (los capítulos salen del más antiguo al más reciente)
+# serie = 'Nombre de la serie'
 +++

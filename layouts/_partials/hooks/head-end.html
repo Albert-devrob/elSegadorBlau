@@ -1,0 +1,21 @@
+{{- /*
+  Colores de la web. Sustituye el fondo negro del tema (cabecera, pie y
+  menú) por un degradado azul-magenta metálico, y pone el nombre de la web en
+  dorado sobre ese fondo.
+*/ -}}
+<style>
+  :root {
+    --oro: #e8c04d;
+    --oro-claro: #fff1b8;
+    --fondo-metal:
+      linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.22) 100%),
+      linear-gradient(115deg, #17216b 0%, #2f3bbd 22%, #6a46d8 40%, #b02fa8 58%, #6a2a9d 78%, #1b2275 100%);
+  }
+  .bg-black { background-color: #2f3bbd; background-image: var(--fondo-metal); }
+  /* Nombre de la web en dorado sobre el fondo azul-magenta */
+  .ananke-nav-brand,
+  .bg-black h1.light-silver,
+  footer.bg-black a[href] { color: var(--oro); text-shadow: 0 1px 2px rgba(10,5,50,.55); }
+  .ananke-nav-brand:hover, .ananke-nav-brand:focus { color: var(--oro-claro); }
+  footer.bg-black a[href]:hover, footer.bg-black a[href]:focus { color: var(--oro-claro); }
+</style>
