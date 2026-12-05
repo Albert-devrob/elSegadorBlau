@@ -25,6 +25,8 @@ Puedes darte de baja en cualquier momento con el enlace que aparece al final de 
 - **Alojamiento:** la web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas, como la dirección IP.
 - **Comentarios:** se hacen con Giscus, que usa GitHub Discussions. Para comentar necesitas una cuenta de GitHub, y tus comentarios se publican con tu nombre de usuario.
 
+{{< contador >}}
+
 ## Tus derechos
 
 Puedes pedir el acceso a tus datos, su rectificación o supresión, la limitación o la oposición al tratamiento y la portabilidad escribiendo al correo de contacto. Si crees que tus derechos no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos ([aepd.es](https://www.aepd.es)).

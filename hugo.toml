@@ -18,6 +18,11 @@ enableRobotsTXT = true
   favicon = '/favicon.ico'
   images = ['/portada/portada.jpg']
 
+  # Contador de visitas GoatCounter (sin cookies). Pon aquí el código de tu sitio
+  # en goatcounter.com: por ejemplo 'elsegadorblau' si tu panel es
+  # elsegadorblau.goatcounter.com. Vacío = contador desactivado.
+  goatcounter = ''
+
 [[menu.main]]
   name = 'Escritos'
   pageRef = '/posts'

@@ -1,0 +1,11 @@
+{{- /* Emblema del logotipo sobre el título de la portada (solo en la página de inicio). */ -}}
+{{- if .page.IsHome }}
+<style>
+  .logo-portada { display: block; width: 11rem; height: 11rem; margin: 1.25rem auto 1rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(232,192,77,.55), 0 8px 28px rgba(10,5,50,.55); }
+  /* Menos aire bajo el título para que el carrusel se vea sin bajar */
+  header .pb6-l { padding-bottom: 2.5rem !important; }
+  header h1 { text-align: center; }
+  @media (max-width: 40rem) { .logo-portada { width: 8.5rem; height: 8.5rem; } }
+</style>
+<img class="logo-portada" src="{{ "/logo.webp" | relURL }}" width="220" height="220" alt="Logotipo de elSegadorBlau: un segador con gorro azul ante la luna llena, con espigas doradas">
+{{- end }}

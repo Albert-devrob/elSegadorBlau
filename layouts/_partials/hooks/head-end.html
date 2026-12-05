@@ -20,3 +20,7 @@
   .ananke-nav-brand:hover, .ananke-nav-brand:focus { color: var(--oro-claro); }
   footer.bg-black a[href]:hover, footer.bg-black a[href]:focus { color: var(--oro-claro); }
 </style>
+{{- /* Contador de visitas GoatCounter: solo se activa si hay código en hugo.toml (params.goatcounter). */ -}}
+{{- with site.Params.goatcounter }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{{- end }}
