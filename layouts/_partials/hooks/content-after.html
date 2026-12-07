@@ -23,3 +23,11 @@
     hyphens: auto;
   }
 </style>
+{{ if eq .Section "posts" }}
+<div id="barra-progreso" aria-hidden="true"></div>
+<style>
+  #barra-progreso { position: fixed; top: 0; left: 0; width: 0; height: 4px; background: #e8c04d; z-index: 1000; pointer-events: none; transition: width .1s linear; }
+  @media (prefers-reduced-motion: reduce) { #barra-progreso { transition: none; } }
+</style>
+<script src="{{ "/js/progreso.js" | relURL }}" defer></script>
+{{ end }}
