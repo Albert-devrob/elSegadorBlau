@@ -20,4 +20,6 @@ Pero no es la única pasión que me vertebra, también amo la escritura y es el 
 
 Quedaos: este espacio también es vuestro.
 
+PD: Escribo en diálogo con herramientas de inteligencia artificial, que uso para contrastar, ordenar y pulir mis ideas.
+
 ABG
