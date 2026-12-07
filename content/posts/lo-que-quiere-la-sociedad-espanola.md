@@ -29,7 +29,7 @@ La sociedad española quiere proteger su educación y volverla a impulsar hasta 
 
 Queremos que la sanidad no tenga que priorizar a cambio de dejar de lado a quienes parecen menos perjudicados, pues ellos también ven su vida obstaculizada con las listas de espera. No es una cuestión solo de vida o muerte; a veces es una cuestión de vida plena o vida supuestamente funcional, y la sociedad española quiere por encima de todo más personas, más recursos y no esas visitas de cinco o diez minutos en las que el médico de turno apenas te mira.
 
-La sociedad española quiere blindar las pensiones y quiero hacerlo cuanto antes, porque todos llegaremos a adultos mayores y no se trata solo de solidaridad, sino de prosperidad futura.
+La sociedad española quiere blindar las pensiones y quiere hacerlo cuanto antes, porque todos llegaremos a adultos mayores y no se trata solo de solidaridad, sino de prosperidad futura.
 
 Pero la sociedad española, al parecer, quiere ante todo una vivienda digna donde reposar, comer, disfrutar y compartir con armonía y lo entiendo, dado que, como veis, las luchas son muchas y nadie puede luchar ahí fuera si no tiene un lugar al que llamar suyo.
 
