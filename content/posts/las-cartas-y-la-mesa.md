@@ -1,5 +1,5 @@
 +++
-date = '2026-12-08T10:45:00+01:00'
+date = '2026-12-08T10:43:00+01:00'
 draft = false
 title = 'Las cartas y la mesa'
 seccion = 'Sociedad'
