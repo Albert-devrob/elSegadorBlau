@@ -23,6 +23,9 @@ enableRobotsTXT = true
   # elsegadorblau.goatcounter.com. Vacío = contador desactivado.
   goatcounter = ''
 
+  # Foro de la comunidad (Discourse, plan gratuito).
+  foro = 'https://elsegadorblau.discourse.group'
+
 [[menu.main]]
   name = 'Escritos'
   pageRef = '/posts'
@@ -44,6 +47,11 @@ enableRobotsTXT = true
   name = 'Quién soy'
   pageRef = '/quien-soy'
   weight = 30
+
+[[menu.main]]
+  name = 'Comunidad'
+  url = 'https://elsegadorblau.discourse.group'
+  weight = 35
 
 [[menu.main]]
   name = 'Contacto'

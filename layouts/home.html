@@ -99,6 +99,7 @@
   <nav class="portada-accesos" aria-label="Secciones">
     <a href="{{ "/posts/" | relURL }}">Leer los escritos</a>
     {{- /* Oculto de momento: <a href="{{ "/videos/" | relURL }}">Ver los vídeos</a> */ -}}
+    {{ with site.Params.foro }}<a href="{{ . }}">Entrar en la comunidad</a>{{ end }}
     <a href="{{ "/suscribete/" | relURL }}">Recibir avisos por correo</a>
   </nav>
 

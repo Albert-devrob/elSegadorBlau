@@ -24,6 +24,7 @@ Puedes darte de baja en cualquier momento con el enlace que aparece al final de 
 
 - **Alojamiento:** la web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas, como la dirección IP.
 - **Comentarios:** se hacen con Giscus, que usa GitHub Discussions. Para comentar necesitas una cuenta de GitHub, y tus comentarios se publican con tu nombre de usuario.
+- **Foro de la comunidad:** está en elsegadorblau.discourse.group y lo aloja Discourse (Civilized Discourse Construction Kit, Inc.), que es quien trata los datos. Para participar tienes que crear una cuenta, y tu nombre de usuario y tus mensajes serán visibles para otros miembros según la configuración del foro. Puedes pedirme que borre tu cuenta y tus mensajes escribiéndome a la dirección de la página de Contacto.
 
 {{< contador >}}
 
